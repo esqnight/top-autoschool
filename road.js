@@ -1,3 +1,5 @@
+import { createTrackingShot, projectRoad, followCamera } from './driving.js';
+
 // Same coordinates as the skyline SVG. The rail ends at y = 441.
 const W = 1540, H = 720, rail = 442, horizon = 417;
 
@@ -9,9 +11,12 @@ export function initRoad() {
   if (!ctx || !car) return;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = false, raf = 0, last = 0, time = 0;
+  const trackingShot = createTrackingShot(stage);
+  const rig = car.querySelector('.tracking-rig');
+  const toggle = stage.querySelector('#drive-toggle');
+  let paused = reduced.matches, visible = false, raf = 0, last = 0, time = 0, metres = 0;
   let night = Number(stage.classList.contains('night')), light = night;
-  let frontX, frontY, vanishingX, distance, near, far, hoodX, scale;
+  let frontX, frontY, vanishingX, distance, near, far, hoodX, scale, depthPerMetre;
 
   // Gradients are painted in local coordinates so the same brush can stretch
   // along the road at every depth without blurring the entire canvas.
@@ -31,9 +36,9 @@ export function initRoad() {
   // Seed the asphalt once. The flecks travel with the painted lines.
   let seed = 23;
   const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const flecks = Array.from({length: 96}, () => ({
-    z: rand(), y: 28 + rand() * 305, length: .018 + rand() * .136,
-    width: .65 + rand() ** 3 * 3, alpha: .045 + rand() * .15, fill: rand() < .46 ? grain : glint
+  const flecks = Array.from({length: 176}, () => ({
+    z: rand(), y: 28 + rand() * 305, length: .006 + rand() ** 2 * .082,
+    width: .4 + rand() ** 3 * 2.8, alpha: .065 + rand() * .21, fill: rand() < .46 ? grain : glint
   }));
 
   function glow(fill, x, y, w, h, alpha) {
@@ -67,7 +72,10 @@ export function initRoad() {
   function draw() {
     if (!scale) return;
     ctx.clearRect(0, rail, W, H - rail);
-    const travel = time * .19;
+    const travel = metres * depthPerMetre;
+    trackingShot(metres, !paused);
+    const zoom = (paused && !metres) ? 1 : followCamera(metres,depthPerMetre);
+    rig.style.transform = 'scale(' + zoom + ')';
     const shimmer = Math.sin(time * .74);
     glow(sun, hoodX + 80 + 96 * shimmer, 515, 580, 126, (1 - light) * .34);
     glow(violet, frontX + 265, frontY + 12, 565, 132, .065 + light * .24);
@@ -78,10 +86,13 @@ export function initRoad() {
       strip(z, f.length, f.y, f.width, f.fill, f.alpha * (1 - .54 * light));
     }
     strip(near, far - near, 47, 3.7, '#e9f6ff', .53 - light * .32);
-    const start = near - .19;
-    for (let z = start + (.9 + travel - start) % .49; z < far; z += .49) {
-      strip(z, .19, frontY - horizon + 48, 14 * scale, paint, .82 - light * .36);
-      strip(z, .19, 85, 5, paint, .57 - light * .32);
+    // Each three-metre dash passes the tyres at the same speed as the rims.
+    const dash = 3 * depthPerMetre;
+    const spacing = dash * 3;
+    const start = Math.max(.035,near - dash);
+    for (let z = start + (travel + spacing) % spacing; z < far; z += spacing) {
+      strip(z, dash, frontY - horizon + 48, 14 * scale, paint, .85 - light * .36);
+      strip(z, dash, 85, 5, paint, .62 - light * .32);
     }
 
     // Low, wide pools of light spread out ahead of the mirrored headlamps.
@@ -108,12 +119,12 @@ export function initRoad() {
     const sy = box.height * H / bounds.height / 724;
     scale = Math.min(1.3, sx / .71);
     hoodX = (box.left - bounds.left) * W / bounds.width + 62 * sx;
-    frontX = hoodX + 488 * sx;
+    frontX = hoodX + 495 * sx;
     frontY = (box.bottom - bounds.top) * H / bounds.height - 56 * sy;
-    distance = Math.max(W + 540 - frontX, (frontY - horizon) * 493 * sx / (68 * sy));
-    vanishingX = frontX + distance;
-    near = distance / vanishingX;
-    far = distance / (vanishingX - W);
+    ({distance,vanishingX,near,far,depthPerMetre} = projectRoad(frontX,frontY,486.5*sx,71*sy,horizon,W));
+    const vx = (vanishingX * bounds.width / W + bounds.left - box.left);
+    const vy = (horizon * bounds.height / H + bounds.top - box.top);
+    rig.style.transformOrigin = vx + 'px ' + vy + 'px';
     draw();
     stage.querySelector('.road-fallback')?.setAttribute('display', 'none');
   }
@@ -122,6 +133,7 @@ export function initRoad() {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0;
     last = now;
     time += dt;
+    metres += dt * (4.72 + .47 * Math.sin(time * .55) + .21 * Math.sin(time * 1.2));
     light += Math.sign(night - light) * Math.min(Math.abs(night - light), dt / .42);
     draw();
     raf = requestAnimationFrame(animate);
@@ -131,7 +143,7 @@ export function initRoad() {
     cancelAnimationFrame(raf);
     last = 0;
     night = Number(stage.classList.contains('night'));
-    if (!visible || document.hidden || reduced.matches) {
+    if (!visible || document.hidden || paused) {
       light = night;
       if (visible && !document.hidden) draw();
     } else raf = requestAnimationFrame(animate);
@@ -146,5 +158,15 @@ export function initRoad() {
   }).observe(canvas);
   new MutationObserver(sync).observe(stage, {attributes: true, attributeFilter: ['class']});
   document.addEventListener('visibilitychange', sync);
-  reduced.addEventListener('change', sync);
+  function setPaused(next) {
+    paused = next;
+    toggle.classList.toggle('stopped', paused);
+    toggle.title = paused ? 'Включить движение' : 'Приостановить движение';
+    toggle.setAttribute('aria-label', toggle.title);
+    sync();
+  }
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => setPaused(!paused));
+  reduced.addEventListener('change', () => setPaused(reduced.matches));
+  setPaused(paused);
 }

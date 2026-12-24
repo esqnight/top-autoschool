@@ -5,12 +5,37 @@
     <linearGradient id="aqua" x2=".3" y2="1"><stop stop-color="#79f2ff"/><stop offset="1" stop-color="#06a5c7"/></linearGradient>
     <linearGradient id="roof" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".72" stop-color="#e9eefa"/><stop offset="1" stop-color="#a4b3cc"/></linearGradient>
     <radialGradient id="beam"><stop stop-color="white"/><stop offset=".17" stop-color="#fff"/><stop offset=".46" stop-color="#adfaff" stop-opacity=".74"/><stop offset="1" stop-color="#81e9ff" stop-opacity="0"/></radialGradient>
+    <image id="sedan" href="assets/granta.webp" width="1400" height="840"/>
+    <!-- The masks overlap slightly in the dark wheel wells, where the springs travel. -->
+    <clipPath id="tyres">
+      <path d="M0 840V548H154C153 436 222 430 247 547L262 569 595 620 613 592C607 459 730 427 763 612L786 633 1090 611 1400 610V840Z"/>
+    </clipPath>
+    <clipPath id="coachwork">
+      <path d="M0 0V561H158C155 445 216 437 243 553L262 580 595 631 620 598C607 467 724 437 758 618L786 642 1090 619 1400 621V0Z"/>
+    </clipPath>
+    <clipPath id="windows-glass">
+      <path d="M454 334 Q532 250 604 220 Q623 209 686 209 Q799 208 870 219 L794 333 Q787 345 759 346 Q570 339 454 334"/>
+      <path d="M839 319 L901 236 Q921 216 968 215 L995 345 L926 341 Q902 308 839 319Z M999 216 L1081 220 Q1108 222 1125 250 L1167 328 L1027 343Z"/>
+    </clipPath>
+    <clipPath id="panel">
+      <path d="M799 389L1264 351 1265 423Q1150 414 1142 543L816 606Z M303 376Q379 351 466 349L777 361 646 406 447 422Z"/>
+    </clipPath>
+    <linearGradient id="glass-flash" x1="0" x2="1" y1="0" y2=".24">
+      <stop stop-color="#f8ffff" stop-opacity="0"/><stop offset=".39" stop-color="#d0edff" stop-opacity=".47"/>
+      <stop offset=".4" stop-color="#edfaff" stop-opacity=".96"/><stop offset=".47" stop-color="white" stop-opacity=".08"/>
+      <stop offset=".53" stop-color="#dfebff" stop-opacity=".03"/><stop offset=".8" stop-color="#a7eaff" stop-opacity=".5"/><stop offset="1" stop-color="#b0d7ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="body-flash"><stop stop-color="white" stop-opacity="0"/><stop offset=".47" stop-color="#fff" stop-opacity=".6"/><stop offset=".6" stop-color="#bbddff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   </defs>
-  <image href="assets/granta.webp" width="1400" height="840" transform="translate(1400 0) scale(-1 1)"/>
-  <!-- Coloured reflections stay inside the window seals -->
-  <g fill="url(#glass)" opacity=".61">
-    <path d="M454 334 Q532 250 604 220 Q623 209 686 209 Q799 208 870 219 L794 333 Q787 345 759 346 Q570 339 454 334"/>
-    <path d="M839 319 L901 236 Q921 216 968 215 L995 345 L842 353Z M999 216 L1081 220 Q1108 222 1125 250 L1167 328 L1027 343Z"/>
+  <g transform="translate(1400 0) scale(-1 1)"><use class="paint" href="#sedan" clip-path="url(#tyres)"/></g>
+  <g class="suspension">
+  <g transform="translate(1400 0) scale(-1 1)"><use class="paint" href="#sedan" clip-path="url(#coachwork)"/></g>
+  <g clip-path="url(#windows-glass)">
+    <rect x="440" y="194" width="750" height="165" fill="url(#glass)" opacity=".66"/>
+    <g class="glass-streak" transform="translate(503 0)">
+     <path d="M-145 372L-25 190H154L49 372Z" fill="url(#glass-flash)"/>
+     <path d="M140 372L244 190H269L169 372Z" fill="#ecfaff" opacity=".29"/>
+    </g>
   </g>
   <path d="M565 264 Q675 223 851 230 L859 221 Q650 197 602 224Z" fill="#d9e4ff" opacity=".22"/>
   <path d="M1078 215 L1104 227 1025 340 995 344Z" fill="#fff" opacity=".055"/>
@@ -24,6 +49,7 @@
       <text x="127" y="98" text-anchor="middle" font-size="14" fill="#202246" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="2.1">АВТОШКОЛА</text>
     </g>
   </g>
+  <g clip-path="url(#panel)"><path class="paint-streak" transform="translate(690 0)" d="M-250 620L-50 330H150L-30 620Z" fill="url(#body-flash)" opacity=".53"/></g>
   <g transform="matrix(.987 .062 .01 1 254 506)">
     <rect width="128" height="42" rx="2" fill="#f9fbff"/>
     <text x="64" y="31" font-family="Arial,sans-serif" font-weight="900" font-style="italic" letter-spacing="2" font-size="29" text-anchor="middle" fill="#141834">ТОП</text>
@@ -37,4 +63,5 @@
     <text x="54" y="80" font-family="Arial,sans-serif" font-size="43" font-weight="900" text-anchor="middle" fill="#171730">У</text>
   </g>
   <g class="lamp"><ellipse cx="545" cy="447" rx="134" ry="96" fill="url(#beam)"/><ellipse cx="545" cy="447" rx="230" ry="4" fill="url(#beam)"/><ellipse cx="241" cy="431" rx="80" ry="56" fill="url(#beam)"/></g>
+  </g>
 </svg>

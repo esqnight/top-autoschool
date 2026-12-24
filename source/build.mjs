@@ -23,14 +23,19 @@ const hero=`<section class="hero" aria-labelledby="title">
    <div class="wrap scene">
     <div class="copy">
      <a class="location" href="#contacts">${i('pin')} Красноярск и край</a>
-     <h1 id="title">Автошкола <span class="top">ТОП<svg aria-hidden="true" viewBox="0 0 126 86"><path fill="#40c9de" d="M0 0H38L68 43 38 86H0L30 43Z"/><path fill="#a591ff" d="M54 0H92L122 43 92 86H54L84 43Z"/></svg></span></h1>
+     <h1 id="title">Автошкола <span class="logo hero-logo"><img src="assets/brand/logo.png" width="1500" height="550" alt="ТОП"></span></h1>
      <p>Обучение на категорию <b>B</b> в Красноярске.<br> Теория онлайн или в классе, вождение<br class="wide"> на механике или автомате.</p>
      <div class="actions">${signup('Записаться на обучение')}<a class="btn soft" href="#course">Подобрать курс${i('down')}</a></div>
     </div>
     <div class="vehicle" role="img" aria-label="Белая учебная LADA Granta с оклейкой автошколы ТОП">
-      <div class="carMotion">${readFileSync('source/granta.svg','utf8')}</div>
+      <div class="tracking-rig"><div class="carMotion">
+       ${readFileSync('source/granta.svg','utf8')}
+       <span class="rim" data-wheel="front" hidden><canvas width="180" height="180"></canvas></span>
+       <span class="rim" data-wheel="rear" hidden><canvas width="160" height="160"></canvas></span>
+      </div></div>
     </div>
     <div class="light-switch"><span class="car-caption">LADA Granta</span>
+      <button id="drive-toggle" aria-label="Приостановить движение" title="Приостановить движение" hidden><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/><path class="play" d="M6 3l15 9-15 9z"/></svg></button>
       <div class="modes" role="group" aria-label="Освещение на первом экране">
        <button aria-pressed="true" aria-label="День" data-light="day" title="День">${i('sun')}</button><button aria-pressed="false" aria-label="Ночь" data-light="night" title="Ночь">${i('moon')}</button>
       </div>
@@ -139,8 +144,8 @@ writeFileSync('index.html',`<!doctype html>
  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/onest-cyrillic.woff2" crossorigin>
  <link rel="preload" as="image" href="assets/granta.webp">
- <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lesson.css">
- <script defer src="assets/vendor/gsap.min.js"></script><script type="module" src="app.js"></script>
+ <link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="lesson.css">
+ <script defer src="assets/vendor/gsap.min.js"></script><script type="module" src="app.js?v=2"></script>
 </head>
 <body id="start">${header}<main>${hero}${course}${school}${faqBlock}${contacts}${foot.split('<footer>')[0]}</main><footer>${foot.split('<footer>')[1]}${modal}
 <dialog id="viewer" aria-labelledby="viewer-title">

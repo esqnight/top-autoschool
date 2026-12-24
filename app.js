@@ -1,7 +1,7 @@
 import { branches, links } from './data.js';
 import { initCourse } from './course.js';
 import { initLesson } from './lesson.js';
-import { initRoad } from './road.js';
+import { initRoad } from './road.js?v=2';
 
 const one = selector => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -57,9 +57,7 @@ function motion() {
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     if (scrollY < stage.offsetHeight) {
-      gsap.from('.carMotion', {xPercent:13, duration:1.18, ease:'power3.out', clearProps:'transform'});
       gsap.from('.copy > *', {y:17,opacity:.65,duration:.7,stagger:.07,ease:'power3.out',clearProps:'transform,opacity'});
-      gsap.from('.top svg', {x:-28,delay:.18,duration:.85,ease:'expo.out'});
     }
     const knob = one('.knob-box');
     const animate = () => gsap.fromTo(knob, {y:3,scale:.94}, {y:0,scale:1,duration:.45,ease:'back.out(1.6)',overwrite:true});
@@ -71,7 +69,7 @@ function motion() {
     const land = one('.land'), body = one('.carMotion');
     const move = (x,y) => {
       gsap.to(land, {xPercent: -.65*x, yPercent: -.55*y, duration:.95,overwrite:'auto',ease:'power2.out'});
-      gsap.to(body, {rotationY:-x*2.7,rotationX:y*1.6, x:x*7, y:y*2, duration:.85, overwrite:'auto',ease:'power2.out'});
+      gsap.to(body, {x: x*4, y: -y*1.6, duration:1.05, overwrite:'auto',ease:'power2.out'});
     };
     const position = e => {
       const r = stage.getBoundingClientRect();
