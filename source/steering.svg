@@ -1,0 +1,141 @@
+<svg class="steering" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="st-leather" gradientUnits="userSpaceOnUse" cx="300" cy="300" r="290">
+      <stop offset=".70" stop-color="#030815"/>
+      <stop offset=".73" stop-color="#0e1729"/>
+      <stop offset=".746" stop-color="#31405b"/>
+      <stop offset=".77" stop-color="#151f34"/>
+      <stop offset=".812" stop-color="#253147"/>
+      <stop offset=".87" stop-color="#3a4964"/>
+      <stop offset=".924" stop-color="#233047"/>
+      <stop offset=".982" stop-color="#0a1120"/>
+      <stop offset="1" stop-color="#5c6c89"/>
+    </radialGradient>
+    <linearGradient id="st-softbox" x1=".2" x2=".7" y1="0" y2="1">
+      <stop stop-color="#dfeeff" stop-opacity=".5"/>
+      <stop offset=".1" stop-color="#65cbff" stop-opacity=".1"/>
+      <stop offset=".26" stop-color="#00061d" stop-opacity=".45"/>
+      <stop offset=".58" stop-color="#040a19" stop-opacity=".16"/>
+      <stop offset=".81" stop-color="#000311" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#977fea" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="st-rim" x2=".87" y2=".85">
+      <stop stop-color="#c9f5ff"/>
+      <stop offset=".26" stop-color="#8992ad"/>
+      <stop offset=".36" stop-color="#293146"/>
+      <stop offset=".64" stop-color="#28364e"/>
+      <stop offset=".81" stop-color="#716ca1"/>
+      <stop offset="1" stop-color="#ccbcff"/>
+    </linearGradient>
+    <linearGradient id="st-alu" x2=".36" y2="1">
+      <stop stop-color="#b8cfe5"/>
+      <stop offset=".16" stop-color="#f4fbff"/>
+      <stop offset=".34" stop-color="#8997b1"/>
+      <stop offset=".45" stop-color="#586680"/>
+      <stop offset=".57" stop-color="#f1f7ff"/>
+      <stop offset=".74" stop-color="#bdcbe0"/>
+      <stop offset=".92" stop-color="#76809f"/>
+      <stop offset="1" stop-color="#333e5a"/>
+    </linearGradient>
+    <linearGradient id="st-grip" x1="0" x2="1" y2=".1">
+      <stop stop-color="#080e1b"/>
+      <stop offset=".13" stop-color="#172239"/>
+      <stop offset=".28" stop-color="#384563"/>
+      <stop offset=".41" stop-color="#2b3852"/>
+      <stop offset=".69" stop-color="#141f33"/>
+      <stop offset=".96" stop-color="#040b19"/>
+      <stop offset="1" stop-color="#40516c"/>
+    </linearGradient>
+    <linearGradient id="st-switch" x1="0" x2=".13" y2="1">
+      <stop stop-color="#434f68"/>
+      <stop offset=".48" stop-color="#253045"/>
+      <stop offset=".5" stop-color="#121c33"/>
+      <stop offset="1" stop-color="#1f273e"/>
+    </linearGradient>
+    <linearGradient id="st-turquoise" x2="0" y2="1">
+      <stop stop-color="#13a2b7"/>
+      <stop offset=".16" stop-color="#dbffff"/>
+      <stop offset=".33" stop-color="#79f7ff"/>
+      <stop offset=".7" stop-color="#43dced"/>
+      <stop offset=".93" stop-color="#128ea5"/>
+      <stop offset="1" stop-color="#85f7ff"/>
+    </linearGradient>
+    <radialGradient id="st-hub" cx=".42" cy=".18" r=".86">
+      <stop stop-color="#43516c"/>
+      <stop offset=".38" stop-color="#2a3750"/>
+      <stop offset=".79" stop-color="#161f35"/>
+      <stop offset=".95" stop-color="#0b1226"/>
+      <stop offset="1" stop-color="#091021"/>
+    </radialGradient>
+    <radialGradient id="st-medallion" cx=".4" cy=".23" r=".8">
+      <stop stop-color="#324363"/>
+      <stop offset=".68" stop-color="#101a30"/>
+      <stop offset=".95" stop-color="#070e21"/>
+      <stop offset="1" stop-color="#3b4b60"/>
+    </radialGradient>
+    <pattern id="st-pores" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(17)">
+      <path stroke="#a9c2dc" stroke-opacity=".3" d="M1 3q.9 1.4 2 0M5.5 7.5q.9 1.4 2 0"/>
+      <circle cx="2" cy="2" r="1.55" fill="#010717"/>
+      <circle cx="6.5" cy="6.5" r="1.55" fill="#010717"/>
+    </pattern>
+    <pattern id="st-roller" width="3" height="6" patternUnits="userSpaceOnUse">
+      <rect width="3" height="6" fill="#71809a"/>
+      <path stroke="#e4f7ff" stroke-width=".9" d="M1 0v6"/>
+      <path stroke="#222838" stroke-width=".9" d="M2 0v6"/>
+    </pattern>
+    <path id="st-ring" fill-rule="evenodd" d="M10 300a290 290 0 1 0 580 0 290 290 0 1 0-580 0M87 300a213 213 0 1 1 426 0 213 213 0 1 1-426 0"/>
+    <path id="st-handle" d="M65 131Q79 152 129 172C139 177 142 188 136 199Q120 227 121 257L126 326Q132 346 110 367L119 419Q80 433 54 454C-8 350-2 225 65 131Z"/>
+    <path id="st-pad" d="M300 191C359 191 408 214 414 272Q421 331 376 381C349 410 328 417 300 417C272 417 251 410 224 381Q179 331 186 272C192 214 241 191 300 191Z"/>
+    <g id="st-left">
+      <use href="#st-handle" fill="url(#st-grip)"/>
+      <use href="#st-handle" fill="url(#st-pores)" opacity=".77"/>
+      <path d="M65 131Q82 156 129 172M54 454Q81 431 119 419" stroke="#080f20" stroke-width="4" fill="none"/>
+      <path d="M64 134Q82 160 130 175M55 457Q80 434 118 422" stroke="#9aafcb" stroke-opacity=".56" fill="none"/>
+      <path d="M58 141Q75 167 125 183M48 447Q76 424 115 414" stroke-dasharray="5 4" stroke="#a6b7d1" stroke-width="1.7" opacity=".63" fill="none"/>
+      <path d="M105 174Q77 217 86 255M81 347Q79 379 104 414" stroke="#050a19" stroke-width="4" fill="none"/>
+      <path d="M101 171Q73 215 82 255M77 347Q75 379 100 416" stroke="#82a0b5" stroke-dasharray="4 4" stroke-width="1.6" fill="none"/>
+      <path d="M130 178C138 182 137 193 128 206Q114 228 119 255" fill="none" stroke="#72829e" stroke-width="2.5"/>
+      <path d="M49 175Q13 243 19 318" stroke="#a4dcff" stroke-width="1.5" stroke-opacity=".37" fill="none"/>
+      <!-- Cast socket, silver accent and the inset control pad. -->
+      <path d="M77 245Q77 231 93 232L229 246 276 377 258 435Q199 376 119 359Q84 350 73 330Q63 308 77 245Z" fill="#070c1a"/>
+      <path d="M82 240Q87 235 100 237L230 247 242 390Q207 367 113 346Q78 337 77 300Z" fill="url(#st-alu)"/>
+      <path d="M79 247Q82 241 94 242L235 254 232 371Q205 358 120 335Q70 328 79 247Z" fill="#080e1f"/>
+      <path d="M88 252Q89 247 98 248L220 259 224 356 108 325Q82 320 88 252Z" fill="url(#st-switch)" stroke="#566782" stroke-width="1.3"/>
+      <path d="M88 277L208 293M141 252L137 332" fill="none" stroke="#0c1326" stroke-width="2.8"/>
+      <path d="M88 279L208 295M143 253L139 332" fill="none" stroke="#556078" stroke-width="1"/>
+      <g transform="translate(113 298) rotate(8)">
+        <rect x="-16" y="-10" width="32" height="21" rx="5" fill="#0c1327"/>
+        <rect x="-13" y="-7" width="26" height="15" rx="3" fill="url(#st-roller)" stroke="url(#st-alu)" stroke-width="1.3"/>
+      </g>
+      <path d="M107 264l6-4 5 6M159 269l6-4 6 6M155 309l5 6 6-4" fill="none" stroke="#ccdee9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M100 340Q213 372 228 389" stroke="#f1ffff" stroke-width="1.7" fill="none" opacity=".84"/>
+    </g>
+  </defs>
+  <use href="#st-ring" fill="url(#st-leather)"/>
+  <use href="#st-ring" fill="url(#st-softbox)"/>
+  <circle cx="300" cy="300" r="289" fill="none" stroke="url(#st-rim)" stroke-width="2.5"/>
+  <circle cx="300" cy="300" r="214" fill="none" stroke="url(#st-rim)" stroke-width="2.3"/>
+  <circle cx="300" cy="300" r="222" fill="none" stroke="#03091b" stroke-opacity=".67" stroke-width="4.5"/>
+  <circle cx="300" cy="300" r="224" fill="none" stroke="#8192ac" stroke-width="2.6" stroke-dasharray="6 4"/>
+  <path d="M79 130Q170 14 306 19C383 20 440 43 502 104" fill="none" stroke="#d1f5ff" stroke-linecap="round" stroke-width="3" opacity=".18"/>
+  <path d="M109 488Q175 559 273 567" fill="none" stroke="#6780ad" stroke-width="5" opacity=".18"/>
+  <path d="M359 568Q443 550 501 484" fill="none" stroke="#b4b7f1" stroke-width="4" opacity=".24"/>
+  <path d="M285 11Q300 10 315 11L311 88H289Z" stroke="#101d33" stroke-width="3" fill="url(#st-turquoise)"/>
+  <path d="M288 13H312L311 20H289Z" fill="#d6ffff" opacity=".7"/>
+  <!-- Tapered lower spoke folds around a real opening. -->
+  <path fill-rule="evenodd" fill="#080f20" d="M184 338Q242 398 247 499L240 522Q300 544 360 522L353 499Q358 398 416 338ZM265 411Q300 427 335 411L319 497H281Z"/>
+  <path fill="url(#st-alu)" fill-rule="evenodd" d="M186 345C208 365 245 390 254 505Q300 522 346 505C355 390 392 365 414 345ZM257 399Q300 416 343 399L322 489Q300 496 278 489Z"/>
+  <path d="M236 383Q254 417 267 492L278 489 257 399ZM364 383Q346 417 333 492L322 489 343 399Z" fill="#38465f"/>
+  <path d="M251 504Q300 522 349 504" fill="none" stroke="#dce7f6" stroke-width="2.1"/>
+  <path d="M265 417L280 489Q300 496 320 489L335 417" stroke="#070c1a" stroke-width="6" fill="none"/>
+  <use href="#st-left"/>
+  <use href="#st-left" transform="translate(600 0) scale(-1 1)"/>
+  <use href="#st-pad" stroke="#020819" fill="#0c1529" stroke-width="17" transform="translate(0 6)"/>
+  <use href="#st-pad" fill="url(#st-hub)" stroke="url(#st-rim)" stroke-width="4"/>
+  <path d="M211 232Q231 204 280 200M393 238Q382 219 357 211" stroke="#8ba7c5" opacity=".5" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M198 298Q205 346 238 373Q300 427 362 373Q395 346 402 298" fill="none" stroke="#687797" stroke-opacity=".5" stroke-dasharray="4 4" stroke-width="1.5"/>
+  <circle cx="300" cy="295" r="73" fill="#02091b" stroke="#61718e" stroke-width="1.3"/>
+  <circle cx="300" cy="294" r="67.5" fill="url(#st-medallion)" stroke="url(#st-alu)" stroke-width="4.5"/>
+  <path d="M240 284A61 61 0 0 1 351 261Q307 254 240 284Z" fill="#a1d9ff" opacity=".075"/>
+  <image x="220" y="266" width="160" height="58.67" href="assets/brand/logo.png"/>
+</svg>

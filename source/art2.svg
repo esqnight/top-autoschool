@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 218" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="atlas-bg" x1="0" y1="0" x2=".95" y2="1">
+      <stop stop-color="#f0fffa"/><stop offset=".62" stop-color="#cff5f2"/><stop offset="1" stop-color="#b2e3ef"/>
+    </linearGradient>
+    <linearGradient id="atlas-edge">
+      <stop stop-color="#92b9c9"/><stop offset=".32" stop-color="#d2e6ef"/><stop offset=".33" stop-color="#7eabbd"/>
+      <stop offset=".66" stop-color="#afc7d7"/><stop offset=".67" stop-color="#d6e5f0"/><stop offset="1" stop-color="#96b9d1"/>
+    </linearGradient>
+    <linearGradient id="atlas-fold">
+      <stop stop-color="#8199be" stop-opacity=".3"/><stop offset=".12" stop-color="#8ba2cf" stop-opacity=".08"/>
+      <stop offset=".8" stop-color="#59688f" stop-opacity=".14"/><stop offset="1" stop-color="#465d9e" stop-opacity=".34"/>
+    </linearGradient>
+    <linearGradient id="atlas-park" x2=".7" y2="1"><stop stop-color="#91efcf"/><stop offset="1" stop-color="#2abca7"/></linearGradient>
+    <linearGradient id="atlas-water" x2=".1" y2="1"><stop stop-color="#39cce6"/><stop offset="1" stop-color="#7be4fc"/></linearGradient>
+    <linearGradient id="atlas-route" x2="1" y2="0"><stop stop-color="#317eea"/><stop offset=".55" stop-color="#6749ee"/><stop offset="1" stop-color="#4427bb"/></linearGradient>
+    <linearGradient id="atlas-pin-edge" x1=".2" y1=".1" x2=".6" y2=".9">
+      <stop stop-color="#9f88ff"/><stop offset=".24" stop-color="#7351fb"/><stop offset=".55" stop-color="#3923ba"/><stop offset="1" stop-color="#200e88"/>
+    </linearGradient>
+    <radialGradient id="atlas-pin-face" cx=".28" cy=".08" r="1">
+      <stop stop-color="#c1b0ff"/><stop offset=".32" stop-color="#956bff"/><stop offset=".75" stop-color="#6c43ff"/><stop offset="1" stop-color="#4726da"/>
+    </radialGradient>
+    <filter id="atlas-blur" x="-.4" y="-.6" width="1.8" height="2.2"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="atlas-tip" x="-.5" y="-1" width="2" height="3"><feGaussianBlur stdDeviation="2.3"/></filter>
+    <clipPath id="atlas-a"><path d="M0 0H80V112H0Z"/></clipPath>
+    <clipPath id="atlas-b"><path d="M80 0H160V112H80Z"/></clipPath>
+    <clipPath id="atlas-c"><path d="M160 0H240V112H160Z"/></clipPath>
+    <path id="atlas-course" d="M28 75 V56 Q28 47 37 47 H64 Q72 47 72 56 V71 Q72 79 81 79 H101 Q107 79 113 73 L134 52 Q139 47 145 47 H188 Q198 47 198 55 V71 Q198 78 206 78 H221"/>
+    <g id="atlas-plan">
+      <rect width="240" height="112" fill="#e1e9fa"/>
+      <g fill="#c6d6f1">
+        <path d="M0 0H24V22H0ZM32 0H63V22H32ZM0 28H23V43H0ZM49 31H65V42H49ZM35 53H60V65H35ZM45 72H66V86H45ZM44 96H82V111H44Z"/>
+        <path d="M194 0H217V27H194ZM175 57H191V73H175ZM208 36H226V59H208ZM208 67H226V73H208ZM185 90H223V109H185Z"/>
+      </g>
+      <g fill="url(#atlas-park)">
+        <path d="M0 52H19V84H0ZM31 29H42V43H31ZM74 0H102L85 41H74ZM106 52H121L106 67Z"/>
+        <path d="M142 62Q148 56 154 56H167V83H121ZM201 28H235V0H226V20H201ZM226 82H241V112H226Z"/>
+      </g>
+      <path d="M172 -7C150 27 131 15 114 28S100 68 80 94L63 119" fill="none" stroke="url(#atlas-water)" stroke-width="15"/>
+      <g fill="none" stroke="#fff">
+        <path d="M28 0V94M0 25H90M0 47H82M0 91H67M70 0V92M87 49H160M91 96L162 25H240M170 0V112M199 0V112M168 78H240" stroke-width="5"/>
+        <path d="M45 25V91M28 68H68M32 79H71M22 49V86M19 97H48M50 0V25M13 25V46M15 0V25M34 91V112M96 48V80M109 93H166M143 40V4M185 0V45M164 39H240M173 62H193M160 94H240M222 40V112M211 83V112M222 61H240" stroke-width="2.6"/>
+      </g>
+      <rect x="1" y="1" width="238" height="110" fill="none" stroke="white" stroke-width="7"/>
+      <g fill="none" stroke-linecap="round">
+        <use href="#atlas-course" stroke="white" stroke-width="12"/>
+        <use href="#atlas-course" stroke="url(#atlas-route)" stroke-width="6.8"/>
+      </g>
+      <circle cx="28" cy="75" r="9" stroke="#fff" stroke-width="3" fill="#2551a3"/>
+      <circle cx="28" cy="75" r="4" fill="#80faff"/>
+      <circle cx="221" cy="78" r="6" fill="white" stroke="#4528b9" stroke-width="3"/>
+    </g>
+    <path id="atlas-marker" fill-rule="evenodd" d="M0 0 C-8 -8 -34 -35 -34 -53 A34 34 0 1 1 34 -53 C34 -35 8 -8 0 0ZM0 -70 A16 16 0 1 0 0 -38 A16 16 0 1 0 0 -70Z"/>
+  </defs>
+  <rect width="400" height="218" fill="url(#atlas-bg)"/>
+  <g transform="translate(2 5)">
+    <path d="M103 101 175 76 251 91 325 73 306 162 231 182 158 166 82 184Z" fill="#135271" opacity=".29" filter="url(#atlas-blur)"/>
+    <path d="M79 173 152 153 226 168 299 149 322 62 324 66 302 154 227 174 154 159 80 179Z" fill="url(#atlas-edge)"/>
+    <g transform="matrix(.92 -.25 -.2 .78 101 86)" clip-path="url(#atlas-a)">
+      <use href="#atlas-plan"/>
+    </g>
+    <g transform="matrix(.92 .19 -.2 .78 101 50.8)" clip-path="url(#atlas-b)">
+      <use href="#atlas-plan"/>
+      <path d="M80 0H160V112H80Z" fill="url(#atlas-fold)"/>
+    </g>
+    <g transform="matrix(.92 -.24 -.2 .78 101 119.6)" clip-path="url(#atlas-c)">
+      <use href="#atlas-plan"/>
+    </g>
+    <path d="M152.2 153.36 174.6 66M225.8 168.56 248.2 81.2" stroke="#fff" opacity=".58"/>
+    <path d="M101 86 174.6 66 248.2 81.2 321.8 62 299.4 149.36 225.8 168.56 152.2 153.36 78.6 173.36Z" fill="none" stroke="white" stroke-width="1.25" stroke-linejoin="round"/>
+    <ellipse cx="227" cy="118" rx="19" ry="5" fill="#342578" opacity=".45" filter="url(#atlas-tip)"/>
+    <g transform="translate(218 114) rotate(9)">
+      <use href="#atlas-marker" x="6" fill="url(#atlas-pin-edge)"/>
+      <path d="M-15 -54A15 15 0 0 1 3 -69Q-17 -55 3 -38A16 16 0 0 1 -15 -54" fill="url(#atlas-pin-edge)"/>
+      <use href="#atlas-marker" fill="url(#atlas-pin-face)" stroke="#d6c6ff" stroke-width=".75"/>
+      <path d="M-31 -57Q-27 -80 -5 -84" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" opacity=".68"/>
+      <path d="M14 -47Q5 -30 -12 -42" fill="none" stroke="#efe6ff" stroke-width="1.5" opacity=".6" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

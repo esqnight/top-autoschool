@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 218" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="fleet-bg" x1=".2" y1="0" x2=".82" y2="1">
+      <stop stop-color="#f0f9ff"/><stop offset=".62" stop-color="#c3e4ff"/><stop offset="1" stop-color="#d0d5ff"/>
+    </linearGradient>
+    <linearGradient id="fleet-floor" x2=".06" y2="1">
+      <stop stop-color="#e4ecff"/><stop offset=".8" stop-color="#d6e0fa"/><stop offset="1" stop-color="#c5d5fc"/>
+    </linearGradient>
+    <radialGradient id="fleet-shade">
+      <stop stop-color="#25315a" stop-opacity=".85"/><stop offset=".52" stop-color="#32427c" stop-opacity=".44"/><stop offset="1" stop-color="#494b9f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="218" fill="url(#fleet-bg)"/>
+  <path d="M0 94 400 34V36L0 97ZM0 100 400 41V46L0 106ZM0 111 400 50V51L0 113Z" fill="#fff" opacity=".5"/>
+  <path d="M0 152 400 125V218H0Z" fill="url(#fleet-floor)"/>
+  <path d="M0 152 400 125" stroke="#fff" stroke-opacity=".8"/>
+  <path d="M0 207 400 149V154L0 217Z" fill="#fff" opacity=".8"/>
+  <ellipse cx="198" cy="169" rx="157" ry="26" fill="url(#fleet-shade)" transform="rotate(-3 198 169)"/>
+  <g transform="translate(15 9) scale(.242)">
+  <defs>
+    <linearGradient id="fleet-glass" x2=".32" y2="1"><stop stop-color="#52648c"/><stop offset=".5" stop-color="#294368"/><stop offset="1" stop-color="#06152e"/></linearGradient>
+    <linearGradient id="fleet-ribbon" x1="0" x2="0.9" y1="1" y2=".2"><stop stop-color="#3332c4"/><stop offset=".56" stop-color="#6e47ef"/><stop offset="1" stop-color="#b08bff"/></linearGradient>
+    <linearGradient id="fleet-aqua" x2=".3" y2="1"><stop stop-color="#79f2ff"/><stop offset="1" stop-color="#06a5c7"/></linearGradient>
+    <linearGradient id="fleet-roof" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".72" stop-color="#e9eefa"/><stop offset="1" stop-color="#a4b3cc"/></linearGradient>
+    <radialGradient id="fleet-beam"><stop stop-color="white"/><stop offset=".17" stop-color="#fff"/><stop offset=".46" stop-color="#adfaff" stop-opacity=".74"/><stop offset="1" stop-color="#81e9ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <image href="assets/granta.webp" width="1400" height="840" transform="translate(1400 0) scale(-1 1)"/>
+  <!-- Coloured reflections stay inside the window seals -->
+  <g fill="url(#fleet-glass)" opacity=".61">
+    <path d="M454 334 Q532 250 604 220 Q623 209 686 209 Q799 208 870 219 L794 333 Q787 345 759 346 Q570 339 454 334"/>
+    <path d="M839 319 L901 236 Q921 216 968 215 L995 345 L842 353Z M999 216 L1081 220 Q1108 222 1125 250 L1167 328 L1027 343Z"/>
+  </g>
+  <path d="M565 264 Q675 223 851 230 L859 221 Q650 197 602 224Z" fill="#d9e4ff" opacity=".22"/>
+  <path d="M1078 215 L1104 227 1025 340 995 344Z" fill="#fff" opacity=".055"/>
+  <g class="fleet-livery">
+    <path d="M812 563 L1045 533 1146 373 1098 379 999 514 816 548Z" fill="url(#fleet-aqua)"/>
+    <path d="M1058 532 L1159 371 1200 366 1113 522 Q1099 541 1075 543 L814 582 813 569Z" fill="url(#fleet-ribbon)"/>
+    <path d="M1154 470 L1213 365 1241 361 1198 431 Q1170 436 1154 470" fill="url(#fleet-aqua)"/>
+    <path d="M994 347 Q1023 451 1020 548 M811 536 L811 582" fill="none" stroke="#232842" stroke-width="2" opacity=".35"/>
+    <g transform="matrix(.95 -.1 .045 .97 820 409)">
+      <image href="assets/brand/logo.png" width="258" height="94"/>
+      <text x="127" y="98" text-anchor="middle" font-size="14" fill="#202246" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="2.1">АВТОШКОЛА</text>
+    </g>
+  </g>
+  <g transform="matrix(.987 .062 .01 1 254 506)">
+    <rect width="128" height="42" rx="2" fill="#f9fbff"/>
+    <text x="64" y="31" font-family="Arial,sans-serif" font-weight="900" font-style="italic" letter-spacing="2" font-size="29" text-anchor="middle" fill="#141834">ТОП</text>
+  </g>
+  <!-- Training sign -->
+  <g transform="translate(833 82)">
+    <path d="M0 98 L145 98 142 106 11 106Z" fill="#15192c"/>
+    <path d="M3 98 53 7 Q58 -2 75 7 L146 98Z" fill="url(#fleet-roof)" stroke="#b4c6d4"/>
+    <path d="M69 6 103 96H146Z" fill="#c3cddd"/>
+    <path d="M14 89 57 16 92 89Z" fill="white" stroke="#ea3e33" stroke-width="7" stroke-linejoin="round"/>
+    <text x="54" y="80" font-family="Arial,sans-serif" font-size="43" font-weight="900" text-anchor="middle" fill="#171730">У</text>
+  </g>
+  <g class="fleet-lamp"><ellipse cx="545" cy="447" rx="134" ry="96" fill="url(#fleet-beam)"/><ellipse cx="545" cy="447" rx="230" ry="4" fill="url(#fleet-beam)"/><ellipse cx="241" cy="431" rx="80" ry="56" fill="url(#fleet-beam)"/></g>
+  </g>
+</svg>

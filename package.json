@@ -1,0 +1,9 @@
+{
+  "name": "top-autoschool",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node source/build.mjs",
+    "test": "node --test source/check.test.mjs source/course.test.mjs"
+  }
+}

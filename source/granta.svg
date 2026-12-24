@@ -1,0 +1,40 @@
+<svg class="granta" xmlns="http://www.w3.org/2000/svg" viewBox="160 36 1200 724" aria-hidden="true">
+  <defs>
+    <linearGradient id="glass" x2=".32" y2="1"><stop stop-color="#52648c"/><stop offset=".5" stop-color="#294368"/><stop offset="1" stop-color="#06152e"/></linearGradient>
+    <linearGradient id="ribbon" x1="0" x2="0.9" y1="1" y2=".2"><stop stop-color="#3332c4"/><stop offset=".56" stop-color="#6e47ef"/><stop offset="1" stop-color="#b08bff"/></linearGradient>
+    <linearGradient id="aqua" x2=".3" y2="1"><stop stop-color="#79f2ff"/><stop offset="1" stop-color="#06a5c7"/></linearGradient>
+    <linearGradient id="roof" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".72" stop-color="#e9eefa"/><stop offset="1" stop-color="#a4b3cc"/></linearGradient>
+    <radialGradient id="beam"><stop stop-color="white"/><stop offset=".17" stop-color="#fff"/><stop offset=".46" stop-color="#adfaff" stop-opacity=".74"/><stop offset="1" stop-color="#81e9ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <image href="assets/granta.webp" width="1400" height="840" transform="translate(1400 0) scale(-1 1)"/>
+  <!-- Coloured reflections stay inside the window seals -->
+  <g fill="url(#glass)" opacity=".61">
+    <path d="M454 334 Q532 250 604 220 Q623 209 686 209 Q799 208 870 219 L794 333 Q787 345 759 346 Q570 339 454 334"/>
+    <path d="M839 319 L901 236 Q921 216 968 215 L995 345 L842 353Z M999 216 L1081 220 Q1108 222 1125 250 L1167 328 L1027 343Z"/>
+  </g>
+  <path d="M565 264 Q675 223 851 230 L859 221 Q650 197 602 224Z" fill="#d9e4ff" opacity=".22"/>
+  <path d="M1078 215 L1104 227 1025 340 995 344Z" fill="#fff" opacity=".055"/>
+  <g class="livery">
+    <path d="M812 563 L1045 533 1146 373 1098 379 999 514 816 548Z" fill="url(#aqua)"/>
+    <path d="M1058 532 L1159 371 1200 366 1113 522 Q1099 541 1075 543 L814 582 813 569Z" fill="url(#ribbon)"/>
+    <path d="M1154 470 L1213 365 1241 361 1198 431 Q1170 436 1154 470" fill="url(#aqua)"/>
+    <path d="M994 347 Q1023 451 1020 548 M811 536 L811 582" fill="none" stroke="#232842" stroke-width="2" opacity=".35"/>
+    <g transform="matrix(.95 -.1 .045 .97 820 409)">
+      <image href="assets/brand/logo.png" width="258" height="94"/>
+      <text x="127" y="98" text-anchor="middle" font-size="14" fill="#202246" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="2.1">АВТОШКОЛА</text>
+    </g>
+  </g>
+  <g transform="matrix(.987 .062 .01 1 254 506)">
+    <rect width="128" height="42" rx="2" fill="#f9fbff"/>
+    <text x="64" y="31" font-family="Arial,sans-serif" font-weight="900" font-style="italic" letter-spacing="2" font-size="29" text-anchor="middle" fill="#141834">ТОП</text>
+  </g>
+  <!-- Training sign -->
+  <g transform="translate(833 82)">
+    <path d="M0 98 L145 98 142 106 11 106Z" fill="#15192c"/>
+    <path d="M3 98 53 7 Q58 -2 75 7 L146 98Z" fill="url(#roof)" stroke="#b4c6d4"/>
+    <path d="M69 6 103 96H146Z" fill="#c3cddd"/>
+    <path d="M14 89 57 16 92 89Z" fill="white" stroke="#ea3e33" stroke-width="7" stroke-linejoin="round"/>
+    <text x="54" y="80" font-family="Arial,sans-serif" font-size="43" font-weight="900" text-anchor="middle" fill="#171730">У</text>
+  </g>
+  <g class="lamp"><ellipse cx="545" cy="447" rx="134" ry="96" fill="url(#beam)"/><ellipse cx="545" cy="447" rx="230" ry="4" fill="url(#beam)"/><ellipse cx="241" cy="431" rx="80" ry="56" fill="url(#beam)"/></g>
+</svg>
